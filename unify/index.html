@@ -148,13 +148,88 @@
     .deliv { border-top-color: #fff; }
     .bordered { border-top: 1px solid var(--line); }
 
-    /* Booking */
-    .book { padding: 120px 0 110px; border-top: 1px solid var(--line); }
-    .book h2 { font-size: 30px; font-weight: 500; line-height: 1.5; max-width: 700px; margin: 0 auto 50px; letter-spacing: -.01em; }
-    .book h2 b { font-weight: 700; letter-spacing: .1em; }
-    .cal { max-width: 716px; margin: 0 auto; background: #fff; border-radius: 14px; border: 12px solid var(--card-2); overflow: hidden; }
-    .calendly-inline-widget { display: block; }
-    .book .fine a { color: var(--tint); text-decoration: underline; }
+    /* Application */
+    .apply { padding: 120px 0 110px; border-top: 1px solid var(--line); }
+    .apply h2 { font-size: 30px; font-weight: 500; line-height: 1.5; max-width: 700px; margin: 0 auto 10px; letter-spacing: -.01em; }
+    .apply h2 b { font-weight: 700; letter-spacing: .1em; }
+    .apply .lead { color: var(--muted); font-size: 17px; margin-bottom: 44px; }
+
+    /* Typeform-style application form */
+    .tf {
+      position: relative; max-width: 760px; margin: 0 auto; text-align: left;
+      background: #fff; color: var(--brand); border-radius: 14px;
+      border: 12px solid var(--card-2); overflow: hidden;
+    }
+    .tf-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(38,55,74,.12); }
+    .tf-bar i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .35s ease; }
+    .tf-stage { min-height: 520px; display: flex; align-items: center; padding: 56px 9% 80px; }
+    .tf-screen { width: 100%; }
+    .tf-screen.in-up { animation: tfUp .35s ease both; }
+    .tf-screen.in-down { animation: tfDown .35s ease both; }
+    @keyframes tfUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes tfDown { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+    .tf-num { font-size: 15px; font-weight: 600; color: var(--brand); margin-bottom: 6px; }
+    .tf-q, .tf-screen h3 { display: block; font-size: 26px; line-height: 1.3; font-weight: 500; letter-spacing: -.01em; }
+    .tf-req { margin-left: 3px; }
+    .tf-d { font-size: 18px; color: #5b6e84; margin-top: 10px; }
+    .tf-in {
+      display: block; width: 100%; margin-top: 30px; padding: 6px 0 8px;
+      font: inherit; font-size: 26px; color: var(--brand); background: none;
+      border: 0; border-bottom: 2px solid rgba(38,55,74,.3); border-radius: 0; outline: none; resize: none;
+    }
+    .tf-in::placeholder { color: rgba(38,55,74,.35); }
+    .tf-in:focus { border-bottom-color: var(--brand); }
+    textarea.tf-in { font-size: 22px; line-height: 1.4; }
+    .tf-opts { display: grid; gap: 9px; max-width: 440px; margin-top: 28px; }
+    .tf-opt {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px;
+      padding: 8px 12px; text-align: left; font: inherit; font-size: 18px; color: var(--brand);
+      background: rgba(38,55,74,.06); border: 1px solid rgba(38,55,74,.35); border-radius: 6px; cursor: pointer;
+      transition: background .15s ease;
+    }
+    .tf-opt:hover { background: rgba(38,55,74,.12); }
+    .tf-opt[aria-checked="true"] { background: rgba(38,55,74,.16); border: 2px solid var(--brand); padding: 7px 11px; }
+    .tf-key {
+      flex: none; width: 26px; height: 26px; display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; border: 1px solid rgba(38,55,74,.45); border-radius: 4px; background: #fff;
+    }
+    .tf-opt[aria-checked="true"] .tf-key { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .tf-check { width: 18px; height: 18px; margin-left: auto; visibility: hidden; }
+    .tf-opt[aria-checked="true"] .tf-check { visibility: visible; }
+    .tf-err { display: inline-block; margin-top: 14px; padding: 4px 10px; font-size: 15px; color: #a4262c; background: #fde7e9; border-radius: 4px; }
+    .tf-err[hidden] { display: none; }
+    .tf-actions { display: flex; align-items: center; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+    .tf-ok {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 22px;
+      font: inherit; font-size: 18px; font-weight: 600; color: #fff; background: var(--brand);
+      border: 0; border-radius: 6px; cursor: pointer; transition: background .15s ease;
+    }
+    .tf-ok:hover { background: #1b2a3a; }
+    .tf-hint { font-size: 13px; color: #5b6e84; }
+    .tf-hint b { font-weight: 700; }
+    .tf-welcome .tf-mark { width: 56px; height: 56px; margin-bottom: 22px; color: var(--brand); }
+    .tf-welcome h3 { font-size: 32px; font-weight: 600; }
+    .tf-end .tf-badge {
+      width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 22px;
+      background: var(--brand); color: #fff;
+    }
+    .tf-end .tf-badge svg { width: 26px; height: 26px; }
+    .tf-nav { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 2px; }
+    .tf-nav[hidden] { display: none; }
+    .tf-nav button {
+      width: 44px; height: 40px; display: grid; place-items: center; color: #fff; background: var(--brand);
+      border: 0; cursor: pointer;
+    }
+    .tf-nav button:first-child { border-radius: 6px 0 0 6px; }
+    .tf-nav button:last-child { border-radius: 0 6px 6px 0; }
+    .tf-nav button:disabled { opacity: .4; cursor: default; }
+    .tf-nav svg { width: 18px; height: 18px; }
+    .tf :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
+    .tf .tf-in:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .tf-screen.in-up, .tf-screen.in-down { animation: none; }
+      .tf-bar i { transition: none; }
+    }
 
     footer { border-top: 1px solid var(--line); padding: 44px 0; }
     .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
@@ -179,8 +254,13 @@
       .about .badge { margin: 0 auto; }
       .about h2 { font-size: 34px; }
       .light, .dark { padding: 80px 0; }
-      .book h2 { font-size: 24px; }
-      .cal { border-width: 6px; }
+      .apply h2 { font-size: 24px; }
+      .tf { border-width: 6px; }
+      .tf-stage { min-height: 480px; padding: 44px 22px 76px; }
+      .tf-q, .tf-screen h3 { font-size: 22px; }
+      .tf-welcome h3 { font-size: 26px; }
+      .tf-in { font-size: 21px; }
+      .tf-d, .tf-opt { font-size: 16px; }
     }
   </style>
 </head>
@@ -192,7 +272,7 @@
       <svg class="mark" viewBox="35 35 130 130" aria-hidden="true"><g transform="rotate(45 100 100)"><clipPath id="uknavc1"><circle cx="72.00" cy="72.00" r="15"></circle><circle cx="128.00" cy="128.00" r="15"></circle></clipPath><mask id="uknavm1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"></rect><g clip-path="url(#uknavc1)"><path d="M58.00 72.00L142.00 72.00A28 28 0 0 1 142.00 128.00L58.00 128.00A28 28 0 0 1 58.00 72.00Z" fill="none" stroke="#000" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round"></path></g></mask><clipPath id="uknavc2"><circle cx="128.00" cy="72.00" r="15"></circle><circle cx="72.00" cy="128.00" r="15"></circle></clipPath><mask id="uknavm2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"></rect><g clip-path="url(#uknavc2)"><path d="M72.00 58.00L72.00 142.00A28 28 0 0 0 128.00 142.00L128.00 58.00A28 28 0 0 0 72.00 58.00Z" fill="none" stroke="#000" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round"></path></g></mask><path d="M58.50 69.00L141.50 69.00A31 31 0 0 1 141.50 131.00L58.50 131.00A31 31 0 0 1 58.50 69.00ZM54.70 75.00L145.30 75.00A25 25 0 0 1 145.30 125.00L54.70 125.00A25 25 0 0 1 54.70 75.00Z" fill="currentColor" fill-rule="evenodd" mask="url(#uknavm2)"></path><path d="M69.00 58.50L69.00 141.50A31 31 0 0 0 131.00 141.50L131.00 58.50A31 31 0 0 0 69.00 58.50ZM75.00 54.70L75.00 145.30A25 25 0 0 0 125.00 145.30L125.00 54.70A25 25 0 0 0 75.00 54.70Z" fill="currentColor" fill-rule="evenodd" mask="url(#uknavm1)"></path></g></svg>
       <svg class="word" viewBox="19.1 209.7 161.8 25.8" aria-hidden="true"><g transform="translate(19.09 235.00)"><path d="M18.03 -18.17Q18.03 -19.65 17.99 -20.75Q17.96 -21.86 17.89 -22.67Q17.82 -23.48 17.73 -24.02Q17.64 -24.56 17.54 -24.93V-25.00H20.64V-24.93Q20.54 -24.56 20.44 -24.02Q20.35 -23.48 20.28 -22.67Q20.22 -21.86 20.18 -20.75Q20.14 -19.65 20.14 -18.17V-8.75Q20.14 -6.26 19.42 -4.50Q18.71 -2.74 17.43 -1.61Q16.16 -0.49 14.38 0.03Q12.60 0.54 10.50 0.54Q8.39 0.54 6.56 0.05Q4.74 -0.44 3.39 -1.53Q2.04 -2.62 1.27 -4.35Q0.51 -6.08 0.51 -8.58V-18.17Q0.51 -19.65 0.47 -20.75Q0.44 -21.86 0.37 -22.67Q0.30 -23.48 0.20 -24.02Q0.10 -24.56 0.00 -24.93V-25.00H4.18V-24.93Q4.08 -24.56 3.98 -24.02Q3.89 -23.48 3.82 -22.67Q3.75 -21.86 3.71 -20.75Q3.68 -19.65 3.68 -18.17V-8.39Q3.68 -6.31 4.30 -4.96Q4.92 -3.61 5.93 -2.82Q6.94 -2.02 8.23 -1.71Q9.52 -1.39 10.86 -1.39Q12.20 -1.39 13.49 -1.71Q14.78 -2.02 15.79 -2.82Q16.79 -3.61 17.41 -4.96Q18.03 -6.31 18.03 -8.39ZM42.46 -25.00 60.42 -5.89V-18.17Q60.42 -19.65 60.39 -20.75Q60.35 -21.86 60.28 -22.67Q60.21 -23.48 60.12 -24.02Q60.02 -24.56 59.92 -24.93V-25.00H63.02V-24.93Q62.91 -24.56 62.83 -24.02Q62.74 -23.48 62.67 -22.67Q62.60 -21.86 62.57 -20.75Q62.53 -19.65 62.53 -18.17V0.35H61.92L43.96 -18.74V-6.82Q43.96 -5.33 44.00 -4.23Q44.03 -3.12 44.10 -2.32Q44.17 -1.52 44.26 -0.98Q44.35 -0.44 44.45 -0.07V0.00H41.35V-0.07Q41.45 -0.44 41.55 -0.98Q41.65 -1.52 41.71 -2.32Q41.78 -3.12 41.82 -4.23Q41.85 -5.33 41.85 -6.82V-18.17Q41.85 -19.65 41.82 -20.75Q41.78 -21.86 41.71 -22.67Q41.65 -23.48 41.55 -24.02Q41.45 -24.56 41.35 -24.93V-25.00ZM84.02 -0.07Q84.13 -0.44 84.21 -0.98Q84.30 -1.52 84.37 -2.32Q84.44 -3.12 84.48 -4.23Q84.51 -5.33 84.51 -6.82V-18.17Q84.51 -19.65 84.48 -20.75Q84.44 -21.86 84.37 -22.67Q84.30 -23.48 84.21 -24.02Q84.13 -24.56 84.02 -24.93V-25.00H88.19V-24.93Q88.08 -24.56 87.99 -24.02Q87.89 -23.48 87.83 -22.67Q87.77 -21.86 87.73 -20.75Q87.68 -19.65 87.68 -18.17V-6.82Q87.68 -5.33 87.73 -4.23Q87.77 -3.12 87.83 -2.32Q87.89 -1.52 87.99 -0.98Q88.08 -0.44 88.19 -0.07V0.00H84.02ZM113.01 -6.82Q113.01 -5.33 113.05 -4.23Q113.10 -3.12 113.16 -2.32Q113.22 -1.52 113.32 -0.98Q113.41 -0.44 113.52 -0.07V0.00H109.33V-0.07Q109.44 -0.44 109.53 -0.98Q109.63 -1.52 109.70 -2.32Q109.77 -3.12 109.80 -4.23Q109.84 -5.33 109.84 -6.82V-18.17Q109.84 -19.65 109.80 -20.75Q109.77 -21.86 109.70 -22.67Q109.63 -23.48 109.53 -24.02Q109.44 -24.56 109.33 -24.93V-25.00Q110.78 -25.00 112.26 -25.01Q113.74 -25.02 115.14 -25.03Q116.53 -25.03 117.79 -25.06Q119.04 -25.09 120.05 -25.11Q121.06 -25.14 121.76 -25.18Q122.46 -25.23 122.76 -25.28L121.90 -22.96Q121.33 -23.12 120.56 -23.24Q119.90 -23.34 118.95 -23.44Q118.00 -23.54 116.76 -23.54Q116.34 -23.54 115.71 -23.51Q115.09 -23.48 114.47 -23.45Q113.78 -23.41 113.01 -23.38V-14.57Q114.81 -14.59 116.31 -14.68Q117.80 -14.77 118.89 -14.85Q120.14 -14.96 121.15 -15.10L120.63 -12.57Q119.32 -12.73 117.98 -12.87Q116.83 -12.99 115.50 -13.08Q114.18 -13.18 113.01 -13.18ZM152.15 -11.99V-6.82Q152.15 -5.33 152.18 -4.23Q152.21 -3.12 152.28 -2.32Q152.35 -1.52 152.45 -0.98Q152.55 -0.44 152.65 -0.07V0.00H148.47V-0.07Q148.57 -0.44 148.67 -0.98Q148.76 -1.52 148.82 -2.32Q148.88 -3.12 148.93 -4.23Q148.97 -5.33 148.97 -6.82V-11.65L141.18 -22.25Q140.78 -22.79 140.39 -23.24Q139.99 -23.69 139.65 -24.03Q139.30 -24.37 139.02 -24.60Q138.74 -24.83 138.58 -24.93V-25.00H143.86Q143.86 -24.60 144.20 -23.68Q144.54 -22.77 145.43 -21.53L151.15 -13.70L156.75 -21.88Q157.04 -22.32 157.34 -22.77Q157.64 -23.22 157.88 -23.64Q158.12 -24.06 158.27 -24.41Q158.42 -24.76 158.42 -25.00H161.82V-24.93Q161.44 -24.60 160.79 -23.95Q160.15 -23.29 159.40 -22.21Z" fill="currentColor"></path></g></svg>
     </a>
-    <a class="btn btn-sm" href="#book">Book a call</a>
+    <a class="btn btn-sm" href="#apply">Apply now</a>
   </div>
 </header>
 
@@ -204,9 +284,9 @@
       <p class="eyebrow">Introducing the Unify System</p>
       <p class="tagline">For online service-based businesses ready to scale.</p>
       <h1>We'll install a done-for-you ads, follow-up &amp; AI sales system that puts <span class="hi"><span class="nw">4–6</span> qualified calls on your calendar, every day.</span></h1>
-      <p class="qualify">Book a call to see if you qualify for <b>UNIFY</b></p>
-      <a class="btn btn-lg" href="#book">Book a call</a>
-      <p class="fine">High-intent prospects, booked straight into your calendar.</p>
+      <p class="qualify">Apply to see if you qualify for <b>UNIFY</b></p>
+      <a class="btn btn-lg" href="#apply">Apply now</a>
+      <p class="fine">Takes about 2 minutes. Qualified applicants book their strategy call next.</p>
     </div>
   </section>
 
@@ -246,9 +326,9 @@
         </div>
       </div>
       <p class="body">Every call that lands on your calendar is a high-intent prospect who already knows what you offer, so your time goes into closing instead of chasing.</p>
-      <a class="big-cta" href="#book">
-        <strong>Book a call</strong>
-        <span>See how the <b>UNIFY</b> system could work for your business</span>
+      <a class="big-cta" href="#apply">
+        <strong>Apply now</strong>
+        <span>See if the <b>UNIFY</b> system is right for your business</span>
       </a>
     </div>
   </section>
@@ -302,17 +382,32 @@
     </div>
   </section>
 
-  <!-- Booking -->
-  <section class="book stars center" id="book">
+  <!-- Application -->
+  <section class="apply stars center" id="apply">
     <div class="wrap">
-      <h2>Select a time below to book a call with the <b>UNIFY</b> team.</h2>
-      <div class="cal">
-        <!-- Calendly inline widget begin -->
-        <div class="calendly-inline-widget" data-url="https://calendly.com/tomcareedy/consulting-call" style="min-width:320px;height:700px;"></div>
-        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-        <!-- Calendly inline widget end -->
+      <p class="eyebrow">Application</p>
+      <h2>Apply below to see if you qualify for <b>UNIFY</b>.</h2>
+      <p class="lead">Qualified applicants book their strategy call on the next page.</p>
+      <!--
+        Typeform: when your form is ready, replace the whole <div class="tf" id="tf"> block below
+        with Typeform's embed code, and set the form's ending to redirect qualified applicants to book.html.
+        The built-in form below shows the flow but does not save or send anyone's answers.
+      -->
+      <div class="tf" id="tf">
+        <div class="tf-bar" aria-hidden="true"><i></i></div>
+        <div class="tf-stage" aria-live="polite"></div>
+        <div class="tf-nav" hidden>
+          <button type="button" data-nav="up" aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button type="button" data-nav="down" aria-label="Next question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <template class="tf-welcome-tpl">
+          <svg class="tf-mark" viewBox="35 35 130 130" aria-hidden="true"><g transform="rotate(45 100 100)"><clipPath id="uktfc1"><circle cx="72.00" cy="72.00" r="15"></circle><circle cx="128.00" cy="128.00" r="15"></circle></clipPath><mask id="uktfm1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"></rect><g clip-path="url(#uktfc1)"><path d="M58.00 72.00L142.00 72.00A28 28 0 0 1 142.00 128.00L58.00 128.00A28 28 0 0 1 58.00 72.00Z" fill="none" stroke="#000" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round"></path></g></mask><clipPath id="uktfc2"><circle cx="128.00" cy="72.00" r="15"></circle><circle cx="72.00" cy="128.00" r="15"></circle></clipPath><mask id="uktfm2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"></rect><g clip-path="url(#uktfc2)"><path d="M72.00 58.00L72.00 142.00A28 28 0 0 0 128.00 142.00L128.00 58.00A28 28 0 0 0 72.00 58.00Z" fill="none" stroke="#000" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round"></path></g></mask><path d="M58.50 69.00L141.50 69.00A31 31 0 0 1 141.50 131.00L58.50 131.00A31 31 0 0 1 58.50 69.00ZM54.70 75.00L145.30 75.00A25 25 0 0 1 145.30 125.00L54.70 125.00A25 25 0 0 1 54.70 75.00Z" fill="currentColor" fill-rule="evenodd" mask="url(#uktfm2)"></path><path d="M69.00 58.50L69.00 141.50A31 31 0 0 0 131.00 141.50L131.00 58.50A31 31 0 0 0 69.00 58.50ZM75.00 54.70L75.00 145.30A25 25 0 0 0 125.00 145.30L125.00 54.70A25 25 0 0 0 75.00 54.70Z" fill="currentColor" fill-rule="evenodd" mask="url(#uktfm1)"></path></g></svg>
+          <h3>See if you qualify for Unify</h3>
+          <p class="tf-d">Answer {count} quick questions about your business. It takes about 2 minutes.</p>
+          <div class="tf-actions"><button type="button" class="tf-ok" data-act="next">Start application</button><span class="tf-hint">press <b>Enter ↵</b></span></div>
+        </template>
       </div>
-      <p class="fine">Calendar not loading? <a href="https://calendly.com/tomcareedy/consulting-call" target="_blank" rel="noopener">Book directly on Calendly</a></p>
+      <p class="fine">Takes about 2 minutes.</p>
     </div>
   </section>
 
@@ -328,6 +423,185 @@
   </div>
 </footer>
 
+<script>
+  // Application form (Typeform-style). Edit the questions, the disqualifying
+  // answers and the page qualified applicants go to here.
+  (function () {
+    var QUESTIONS = [
+      { id: 'name', type: 'text', q: "First, what's your full name?", auto: 'name' },
+      { id: 'email', type: 'email', q: "Thanks, {name}. What's the best email to reach you?", ph: 'name@example.com', auto: 'email' },
+      { id: 'phone', type: 'tel', q: 'And your phone number?', d: "We'll only use this to follow up on your application.", ph: '+1 555 000 0000', auto: 'tel' },
+      { id: 'business', type: 'choice', q: 'What type of online service business do you run?', opts: ['Coaching', 'Consulting', 'Agency', 'Online course or education', 'Other online service'] },
+      { id: 'website', type: 'text', q: 'Where can we see your business?', d: 'Your website or main social profile.', ph: 'https://', auto: 'url' },
+      { id: 'revenue', type: 'choice', q: 'What is your current average monthly revenue?', opts: ['Under $10k', '$10k – $30k', '$30k – $50k', '$50k – $100k', '$100k+'] },
+      { id: 'ads', type: 'choice', q: 'Are you currently running Meta Ads?', opts: ["Yes, and they're working", 'Yes, but results are inconsistent', 'No, not yet'] },
+      { id: 'calls', type: 'choice', q: 'How many sales calls are you taking each week right now?', opts: ['0 – 5', '6 – 15', '16 – 30', '30+'] },
+      { id: 'bottleneck', type: 'long', q: "What's the biggest thing holding your growth back right now?", d: 'A sentence or two is perfect.' },
+      { id: 'ready', type: 'choice', q: "If we're a fit, are you ready to invest in scaling within the next 30 days?", opts: ["Yes, I'm ready to start", 'Not right now'] }
+    ];
+    // Any of these answers means the applicant does not qualify.
+    var DISQUALIFY = { revenue: ['Under $10k'], ready: ['Not right now'] };
+    // Page 2: qualified applicants book their call here (name and email are passed along).
+    var NEXT_PAGE = 'book.html';
+
+    var root = document.getElementById('tf');
+    if (!root) return;
+    var stage = root.querySelector('.tf-stage');
+    var bar = root.querySelector('.tf-bar i');
+    var nav = root.querySelector('.tf-nav');
+    var up = nav.querySelector('[data-nav="up"]');
+    var down = nav.querySelector('[data-nav="down"]');
+    var LETTERS = 'ABCDEFGHIJ';
+    var CHECK = '<svg class="tf-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+    var answers = {};
+    var step = -1; // -1 welcome, 0..n-1 questions, n end
+    var started = false;
+    var advanceTimer = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function firstName() { return (answers.name || '').trim().split(/\s+/)[0] || ''; }
+    function withName(text) { return text.replace('{name}', esc(firstName() || 'there')); }
+    function qualifies() {
+      return Object.keys(DISQUALIFY).every(function (k) { return DISQUALIFY[k].indexOf(answers[k]) === -1; });
+    }
+
+    function questionHtml(q, n) {
+      var head = '<p class="tf-num">' + (n + 1) + ' <span aria-hidden="true">→</span></p>';
+      var field;
+      if (q.type === 'choice') {
+        head += '<p class="tf-q" id="tf-q">' + withName(q.q) + '<span class="tf-req" aria-hidden="true">*</span></p>';
+        field = '<div class="tf-opts" role="radiogroup" aria-labelledby="tf-q">' + q.opts.map(function (o, k) {
+          var on = answers[q.id] === o;
+          return '<button type="button" class="tf-opt" role="radio" aria-checked="' + on + '" data-v="' + esc(o) + '">' +
+            '<span class="tf-key" aria-hidden="true">' + LETTERS[k] + '</span>' + esc(o) + CHECK + '</button>';
+        }).join('') + '</div>';
+      } else {
+        head += '<label class="tf-q" for="tf-in">' + withName(q.q) + '<span class="tf-req" aria-hidden="true">*</span></label>';
+        var val = esc(answers[q.id] || '');
+        var ph = esc(q.ph || 'Type your answer here...');
+        field = q.type === 'long'
+          ? '<textarea id="tf-in" class="tf-in" rows="3" placeholder="' + ph + '" required>' + val + '</textarea>'
+          : '<input id="tf-in" class="tf-in" type="' + (q.type === 'text' ? 'text' : q.type) + '" placeholder="' + ph +
+            '" autocomplete="' + (q.auto || 'off') + '" value="' + val + '" required>';
+      }
+      var last = n === QUESTIONS.length - 1;
+      var hint = q.type === 'long' ? 'press <b>Enter ↵</b> · <b>Shift ⇧ + Enter ↵</b> for a new line' : 'press <b>Enter ↵</b>';
+      return head + (q.d ? '<p class="tf-d">' + q.d + '</p>' : '') + field +
+        '<div><p class="tf-err" role="alert" hidden></p></div>' +
+        '<div class="tf-actions"><button type="button" class="tf-ok" data-act="next">' +
+        (last ? 'Submit' : 'OK <span aria-hidden="true">✓</span>') + '</button><span class="tf-hint">' + hint + '</span></div>';
+    }
+
+    function render(dir) {
+      var n = QUESTIONS.length;
+      var html, cls = 'tf-screen';
+      if (step < 0) {
+        cls += ' tf-welcome';
+        html = root.querySelector('.tf-welcome-tpl').innerHTML.replace('{count}', n);
+      } else if (step >= n) {
+        cls += ' tf-end';
+        if (qualifies()) {
+          var url = NEXT_PAGE + '?' + new URLSearchParams({ name: answers.name || '', email: answers.email || '' }).toString();
+          html = '<div class="tf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>' +
+            '<h3>You qualify, ' + esc(firstName()) + '.</h3>' +
+            '<p class="tf-d">Your business looks like a strong fit for the Unify system. The last step is to choose a time for your strategy call.</p>' +
+            '<div class="tf-actions"><a class="tf-ok" href="' + esc(url) + '">Book your call <span aria-hidden="true">→</span></a></div>';
+        } else {
+          html = '<h3>Thanks for applying, ' + esc(firstName()) + '.</h3>' +
+            "<p class=\"tf-d\">Based on your answers, now isn't the right time for us to work together. We appreciate you taking the time to apply.</p>";
+        }
+      } else {
+        html = questionHtml(QUESTIONS[step], step);
+      }
+      stage.innerHTML = '<div class="' + cls + (dir ? (dir > 0 ? ' in-up' : ' in-down') : '') + '">' + html + '</div>';
+      bar.style.width = (step < 0 ? 0 : Math.min(step, n) / n * 100) + '%';
+      nav.hidden = step < 0 || step >= n;
+      up.disabled = step <= 0;
+      if (started) {
+        var f = stage.querySelector('.tf-in, .tf-opt[aria-checked="true"], .tf-opt, .tf-ok');
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+
+    function showError(msg) {
+      var e = stage.querySelector('.tf-err');
+      e.textContent = msg;
+      e.hidden = false;
+    }
+
+    function validate() {
+      var q = QUESTIONS[step];
+      if (q.type === 'choice') {
+        if (!answers[q.id]) { showError('Please select an option'); return false; }
+        return true;
+      }
+      var v = stage.querySelector('.tf-in').value.trim();
+      if (!v) { showError('Please fill this in'); return false; }
+      if (q.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { showError("Hmm... that email doesn't look right"); return false; }
+      if (q.type === 'tel' && v.replace(/\D/g, '').length < 7) { showError('Please enter a valid phone number'); return false; }
+      answers[q.id] = v;
+      return true;
+    }
+
+    function next() {
+      clearTimeout(advanceTimer);
+      if (step < 0) { started = true; step = 0; render(1); return; }
+      if (step >= QUESTIONS.length || !validate()) return;
+      step++;
+      render(1);
+    }
+
+    function prev() {
+      clearTimeout(advanceTimer);
+      if (step <= 0 || step >= QUESTIONS.length) return;
+      var q = QUESTIONS[step];
+      if (q.type !== 'choice') answers[q.id] = stage.querySelector('.tf-in').value.trim();
+      step--;
+      render(-1);
+    }
+
+    function pick(btn) {
+      var q = QUESTIONS[step];
+      answers[q.id] = btn.getAttribute('data-v');
+      stage.querySelectorAll('.tf-opt').forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); });
+      var e = stage.querySelector('.tf-err');
+      if (e) e.hidden = true;
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(next, 380);
+    }
+
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.classList.contains('tf-opt')) pick(t);
+      else if (t.getAttribute('data-act') === 'next' || t === down) next();
+      else if (t === up) prev();
+    });
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        if (e.target.tagName === 'A') return;
+        if (e.target.tagName === 'TEXTAREA' && e.shiftKey) return;
+        e.preventDefault();
+        if (e.target.classList.contains('tf-opt')) pick(e.target);
+        else next();
+        return;
+      }
+      var q = QUESTIONS[step];
+      if (q && q.type === 'choice' && !e.metaKey && !e.ctrlKey && !e.altKey && /^[a-z]$/i.test(e.key)) {
+        var opts = stage.querySelectorAll('.tf-opt');
+        var k = LETTERS.indexOf(e.key.toUpperCase());
+        if (k > -1 && k < opts.length) { e.preventDefault(); pick(opts[k]); }
+      }
+    });
+
+    render(0);
+  })();
+</script>
 <script>
   (function () {
     var nav = document.getElementById('nav');
