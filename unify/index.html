@@ -153,7 +153,7 @@
     .book h2 { font-size: 30px; font-weight: 500; line-height: 1.5; max-width: 700px; margin: 0 auto 50px; letter-spacing: -.01em; }
     .book h2 b { font-weight: 700; letter-spacing: .1em; }
     .cal { max-width: 716px; margin: 0 auto; background: #fff; border-radius: 14px; border: 12px solid var(--card-2); overflow: hidden; }
-    .calendly-inline-widget { min-width: 280px; height: 720px; }
+    .calendly-inline-widget { display: block; }
     .book .fine a { color: var(--tint); text-decoration: underline; }
 
     footer { border-top: 1px solid var(--line); padding: 44px 0; }
@@ -307,9 +307,12 @@
     <div class="wrap">
       <h2>Select a time below to book a call with the <b>UNIFY</b> team.</h2>
       <div class="cal">
-        <div class="calendly-inline-widget" data-url="https://calendly.com/tomcareedy/discoverycall?hide_gdpr_banner=1"></div>
+        <!-- Calendly inline widget begin -->
+        <div class="calendly-inline-widget" data-url="https://calendly.com/tomcareedy/consulting-call" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <!-- Calendly inline widget end -->
       </div>
-      <p class="fine">Calendar not loading? <a href="https://calendly.com/tomcareedy/discoverycall" target="_blank" rel="noopener">Book directly on Calendly</a></p>
+      <p class="fine">Calendar not loading? <a href="https://calendly.com/tomcareedy/consulting-call" target="_blank" rel="noopener">Book directly on Calendly</a></p>
     </div>
   </section>
 
@@ -325,7 +328,6 @@
   </div>
 </footer>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script>
   (function () {
     var nav = document.getElementById('nav');
