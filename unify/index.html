@@ -148,6 +148,25 @@
     .deliv { border-top-color: #f1efe9; }
     .bordered { border-top: 1px solid var(--line); }
 
+    /* FAQ */
+    .faq-list { max-width: 800px; margin: 10px auto 0; text-align: left; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item:first-child { border-top: 1px solid var(--line); }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 4px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--tint-soft); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--tint); outline-offset: 4px; border-radius: 6px; }
+    .faq-icon { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(165,193,172,.35); }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; background: var(--tint); transform: translate(-50%,-50%); transition: transform .2s ease; }
+    .faq-icon::after { transform: translate(-50%,-50%) rotate(90deg); }
+    .faq-item[open] .faq-icon::after { transform: translate(-50%,-50%) rotate(0deg); }
+    .faq-item[open] summary { color: var(--tint-soft); }
+    .faq-a { padding: 0 60px 26px 4px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .faq-a p + p { margin-top: 10px; }
+    .faq-a a { color: var(--tint); text-decoration: underline; text-underline-offset: 3px; }
+    .faq-more { margin-top: 44px; color: var(--muted); font-size: 16px; }
+    .faq-more a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(165,193,172,.5); }
+
     /* Application */
     .apply { padding: 120px 0 110px; border-top: 1px solid var(--line); }
     .apply h2 { font-size: 30px; font-weight: 500; line-height: 1.5; max-width: 700px; margin: 0 auto 10px; letter-spacing: -.01em; }
@@ -270,6 +289,8 @@
       .tf-q, .tf-screen h3 { font-size: 22px; }
       .tf-welcome h3 { font-size: 26px; }
       .tf-in { font-size: 21px; }
+      .faq-item summary { font-size: 16px; padding: 20px 2px; }
+      .faq-a { padding: 0 8px 22px 2px; font-size: 15px; }
       .legal-top { flex-direction: column; align-items: flex-start; }
       .tf-d, .tf-opt { font-size: 16px; }
     }
@@ -390,6 +411,49 @@
         <div class="deliv"><h3>Expert Consulting</h3><p>Strategy and guidance from a team focused on scaling online service businesses.</p></div>
         <div class="deliv"><h3>More Time to Close</h3><p>Stop chasing leads and spend your time on the calls that turn into clients.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dark stars center bordered" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Who is Unify for?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Unify is built for online service-based businesses, such as coaches, consultants, agencies and course creators, that already have an offer people want and are ready to scale beyond referrals and cold outreach.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What exactly do you do?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>We install and run a complete acquisition system for you: Meta Ads to reach the right people, follow-up systems so no lead goes cold, and AI sales processes that qualify prospects and book them onto your calendar. It&rsquo;s done for you, start to finish.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What do you mean by &ldquo;AI sales processes&rdquo;?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Instead of you or your team chasing every enquiry, AI handles the first conversations. It responds to new leads quickly, asks qualifying questions and books the right people straight into your calendar, so the calls you take are with high-intent prospects.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to be running Meta Ads already?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Not necessarily. We work with businesses that are new to paid ads as well as those already running them. We&rsquo;ll look at where you&rsquo;re at during your strategy call.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How much does it cost?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Every business is different, so pricing depends on your offer, goals and what you need from the system. If you qualify, we&rsquo;ll walk you through the options and investment on your strategy call.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is ad spend included?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>No. Ad spend is paid directly to Meta and is separate from our fees, unless your client agreement says otherwise. We&rsquo;ll recommend a budget that suits your goals.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do you guarantee results?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>No. &ldquo;4&ndash;6 qualified calls a day&rdquo; shows what the system is built to deliver, but results depend on factors like your offer, market and budget. See our <a href="terms.html#earnings">Earnings Disclaimer</a> for details.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after I apply?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>The application takes about 2 minutes. If your business is a good fit, you&rsquo;ll be taken straight to a page to book your strategy call. If it&rsquo;s not the right time, we&rsquo;ll let you know.</p></div>
+        </details>
+      </div>
+      <p class="faq-more">Still have questions? <a href="#apply">Apply now</a> and we&rsquo;ll cover them on your call.</p>
     </div>
   </section>
 
